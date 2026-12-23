@@ -6,9 +6,62 @@ body {
   margin: 0;
   background: #0c3339;
   color: #eef6f3;
-  font: 16px/1.6 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font: 16px/1.5 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   word-break: keep-all;
 }
+
+/* ---------- 공통 ---------- */
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+button {
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #17565e;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+button.hot {
+  background: #c93a24;
+}
+
+button:disabled {
+  background: #12393e;
+  color: #8fb0af;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #f6c945;
+  outline-offset: 2px;
+}
+
+.note {
+  color: #a9c8c6;
+}
+
+.error {
+  color: #ffb3a6;
+}
+
+/* ---------- 로그인, 닉네임 ---------- */
 
 main {
   max-width: 480px;
@@ -20,47 +73,20 @@ main {
   padding: calc(48px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
 }
 
-h1 {
-  margin: 0 0 24px;
-  font-size: 40px;
-  line-height: 1.2;
+main button {
+  width: 100%;
+  background: #c93a24;
 }
 
-ul {
-  margin: 16px 0 24px;
-  padding: 0;
-  list-style: none;
+main button.plain {
+  margin-top: 12px;
+  background: #17474d;
 }
 
-li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid #17474d;
-}
-
-li span:first-child,
-.note {
-  color: #a9c8c6;
-}
-
-.note {
-  margin: 0 0 16px;
-}
-
-.error {
-  color: #ffb3a6;
-}
-
-.who {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-}
-
-.who span {
-  color: #f6c945;
+.google {
+  min-height: 44px;
+  margin-top: 24px;
+  color-scheme: light;
 }
 
 label {
@@ -81,48 +107,59 @@ input {
   font: inherit;
 }
 
-button {
-  width: 100%;
-  min-height: 48px;
-  border: 0;
-  border-radius: 8px;
-  background: #c93a24;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+/* ---------- 게임 화면 ---------- */
+
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  height: 100vh;
+  height: 100svh;
+  margin: 0 auto;
+  background: #072328;
+  overflow: hidden;
 }
 
-button.plain {
-  margin-top: 12px;
-  background: #17474d;
+.game header {
+  display: grid;
+  gap: 6px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  font-size: 14px;
 }
 
-.google {
+.game h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.game h1 span {
+  color: #f6c945;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.small {
   min-height: 44px;
-  margin-top: 24px;
-  color-scheme: light;
-}
-
-button:disabled {
-  background: #17474d;
-  color: #a9c8c6;
-  cursor: default;
-}
-
-:focus-visible {
-  outline: 3px solid #f6c945;
-  outline-offset: 2px;
+  padding: 0 12px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .bar {
   position: relative;
   display: flex;
+  flex: 1;
   justify-content: space-between;
-  margin-bottom: 8px;
-  padding: 2px 12px;
-  border-radius: 6px;
+  padding: 1px 10px;
+  border-radius: 5px;
   background: #17474d;
+  font-size: 14px;
   font-weight: 700;
   overflow: hidden;
 }
@@ -134,6 +171,7 @@ button:disabled {
 .fill {
   position: absolute;
   inset: 0 auto 0 0;
+  transition: width 0.3s;
 }
 
 .hp .fill {
@@ -148,11 +186,137 @@ button:disabled {
   background: #8f6210;
 }
 
-.quest {
-  margin: 16px 0;
-  padding: 8px 12px;
-  border-radius: 6px;
+.game > .quest {
+  margin: 0;
+  padding: 7px 14px;
   background: #f6c945;
   color: #12292c;
+  font-size: 14px;
   font-weight: 700;
+}
+
+.enemy {
+  padding: 10px 14px;
+  background: #1b2a33;
+}
+
+.enemy.elite {
+  background: #6b1509;
+}
+
+.log {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 14px;
+  background: #f5f8f6;
+  color: #12292c;
+  font-size: 15px;
+  overflow-y: auto;
+}
+
+.log p {
+  margin: 0 0 7px;
+}
+
+.log .note {
+  color: #567074;
+}
+
+.log .attack {
+  color: #0b6470;
+}
+
+.log .hurt,
+.log .error {
+  color: #b3260f;
+}
+
+.log .gain {
+  color: #7a5600;
+  font-weight: 700;
+}
+
+.log .strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.log .quest,
+.log .warn {
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.log .quest {
+  background: #f6c945;
+}
+
+.log .warn {
+  background: #b3260f;
+  color: #fff;
+}
+
+.game footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 78px;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+}
+
+.game footer button {
+  min-height: 54px;
+}
+
+/* 버튼이 3개면 한 줄에, 1개면 넓게 */
+.game footer:has(button:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.game footer button:only-child {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: calc(24px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+  background: #072328;
+  overflow-y: auto;
+}
+
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px 28px 48px;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+
+.stat span {
+  text-align: left;
+}
+
+.stat small {
+  display: block;
+  color: #a9c8c6;
+}
+
+.stat button {
+  font-size: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
 }

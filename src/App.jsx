@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { callApi } from './api.js';
+import Game from './Game.jsx';
 import { forgetLogin, getToken, saveToken, showLoginButton } from './google.js';
 
 export default function App() {
   const [token, setToken] = useState(getToken);
   const [player, setPlayer] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const logout = useCallback((message = '') => {
@@ -32,20 +32,21 @@ export default function App() {
   }, [token, logout]);
 
   const load = useCallback(async () => {
-    setLoading(true);
     setError('');
     try {
       setPlayer(await request('login'));
     } catch (e) {
       setError(e.message);
-    } finally {
-      setLoading(false);
     }
   }, [request]);
 
   useEffect(() => {
     if (token) load();
   }, [token, load]);
+
+  if (token && !error && player?.nextState.nickname) {
+    return <Game initial={player} request={request} onLogout={() => logout()} />;
+  }
 
   let content;
   if (!token) {
@@ -59,10 +60,8 @@ export default function App() {
     );
   } else if (!player) {
     content = <p role="status">불러오는 중…</p>;
-  } else if (!player.nextState.nickname) {
-    content = <NicknameForm request={request} onSaved={setPlayer} />;
   } else {
-    content = <PlayerStatus player={player} loading={loading} onReload={load} />;
+    content = <NicknameForm request={request} onSaved={setPlayer} />;
   }
 
   return (
@@ -124,45 +123,5 @@ function NicknameForm({ request, onSaved }) {
       {error && <p role="alert" className="error">{error}</p>}
       <button type="submit" disabled={saving}>{saving ? '저장 중…' : '이 이름으로 시작'}</button>
     </form>
-  );
-}
-
-function PlayerStatus({ player, loading, onReload }) {
-  const { nextState: state, currentQuest: quest } = player;
-  const rows = [
-    ['공격력 / 방어력', `${state.atk} / ${state.def}`],
-    ['장비', `${state.weapon}, ${state.armor}`],
-    ['골드', state.gold],
-    ['레이팅', state.rating],
-    ['물약', `${state.potions}개`],
-  ];
-
-  return (
-    <>
-      <p className="who">{state.nickname} <span>Lv.{state.level}</span></p>
-      <p className="note">{state.day}일차 · {state.location}</p>
-      <Bar label="HP" value={state.hp} max={state.maxHp} type="hp" />
-      <Bar label="기력" value={state.stamina} max={state.maxStamina} type="stamina" />
-      <Bar label="경험치" value={state.exp} max={state.expToNext} type="exp" />
-      <p className="quest">퀘스트: {quest.title} ({quest.progress}/{quest.goal}) · +{quest.rewardGold}G</p>
-      <ul>
-        {rows.map(([name, value]) => (
-          <li key={name}><span>{name}</span><span>{value}</span></li>
-        ))}
-      </ul>
-      <button type="button" onClick={onReload} disabled={loading}>
-        {loading ? '불러오는 중…' : '시트에서 다시 불러오기'}
-      </button>
-    </>
-  );
-}
-
-function Bar({ label, value, max, type }) {
-  return (
-    <div className={`bar ${type}`}>
-      <div className="fill" style={{ width: `${(value / max) * 100}%` }} />
-      <span>{label}</span>
-      <span>{value}/{max}</span>
-    </div>
   );
 }
