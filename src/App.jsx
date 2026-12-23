@@ -2,11 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { callApi } from './api.js';
 import Game from './Game.jsx';
 import { forgetLogin, getToken, saveToken, showLoginButton } from './google.js';
+import { needsIosGuide, useInstall, useOnline } from './pwa.js';
 
 export default function App() {
   const [token, setToken] = useState(getToken);
   const [player, setPlayer] = useState(null);
   const [error, setError] = useState('');
+  const online = useOnline();
 
   const logout = useCallback((message = '') => {
     forgetLogin();
@@ -41,15 +43,22 @@ export default function App() {
   }, [request]);
 
   useEffect(() => {
-    if (token) load();
-  }, [token, load]);
+    if (token && online && !player) load();
+  }, [token, online, player, load]);
 
   if (token && !error && player?.nextState.nickname) {
     return <Game initial={player} request={request} onLogout={() => logout()} />;
   }
 
   let content;
-  if (!token) {
+  if (!online) {
+    content = (
+      <>
+        <p role="status">인터넷에 연결되어 있지 않습니다.</p>
+        <p className="note">캐릭터는 안전하게 저장되어 있습니다. 연결되면 자동으로 이어집니다.</p>
+      </>
+    );
+  } else if (!token) {
     content = <LoginScreen message={error} onLogin={login} />;
   } else if (error) {
     content = (
@@ -68,7 +77,7 @@ export default function App() {
     <main>
       <h1>텍스트 RPG</h1>
       {content}
-      {token && <button type="button" className="plain" onClick={() => logout()}>로그아웃</button>}
+      {token && online && <button type="button" className="plain" onClick={() => logout()}>로그아웃</button>}
     </main>
   );
 }
@@ -86,8 +95,16 @@ function LoginScreen({ message, onLogin }) {
       <p>산마을에서 모험을 시작하려면 로그인해 주세요.</p>
       {(error || message) && <p role="alert" className="error">{error || message}</p>}
       <div ref={buttonRef} className="google" />
+      <InstallGuide />
     </>
   );
+}
+
+function InstallGuide() {
+  const install = useInstall();
+  if (install) return <button type="button" className="plain" onClick={install}>홈 화면에 설치</button>;
+  if (needsIosGuide()) return <p className="note">사파리에서 공유 버튼 → &lsquo;홈 화면에 추가&rsquo;를 누르면 앱처럼 쓸 수 있습니다.</p>;
+  return null;
 }
 
 function NicknameForm({ request, onSaved }) {

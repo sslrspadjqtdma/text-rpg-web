@@ -269,6 +269,15 @@ input {
   margin-bottom: 7px;
 }
 
+.offline {
+  margin: 0;
+  padding: 8px 14px;
+  background: #b3260f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .game footer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

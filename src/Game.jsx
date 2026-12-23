@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useOnline } from './pwa.js';
 
 const STATS = [
   { key: 'atk', name: '공격력', perPoint: 2 },
@@ -14,6 +15,7 @@ export default function Game({ initial, request, onLogout }) {
   const [showStats, setShowStats] = useState(false);
   const [report, setReport] = useState(null); // 마지막 전투의 AI 리포트: { id, loading }
 
+  const online = useOnline();
   const alive = useRef(true);
   const busy = useRef(false); // 화면이 다시 그려지기 전의 연타도 막음
   const skip = useRef(false);
@@ -195,6 +197,8 @@ export default function Game({ initial, request, onLogout }) {
         {phase === 'waiting' && <p className="note">진행 중…</p>}
       </div>
 
+      {!online && <p className="offline" role="status">인터넷 연결이 끊겼습니다. 연결되면 이어서 할 수 있습니다.</p>}
+
       <footer>
         {phase === 'playing' && <button type="button" onClick={skipPlay}>스킵</button>}
         {phase === 'broken' && <button type="button" onClick={sync}>상태 다시 불러오기</button>}
@@ -203,7 +207,7 @@ export default function Game({ initial, request, onLogout }) {
             key={action.id}
             type="button"
             className={action.id === suggested(view) ? 'hot' : ''}
-            disabled={phase === 'waiting' || !action.enabled}
+            disabled={phase === 'waiting' || !online || !action.enabled}
             onClick={() => run(action.id)}
           >
             {action.label}
