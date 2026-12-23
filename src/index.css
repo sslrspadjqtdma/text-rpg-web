@@ -21,13 +21,13 @@ main {
 }
 
 h1 {
-  margin: 0;
+  margin: 0 0 24px;
   font-size: 40px;
   line-height: 1.2;
 }
 
 ul {
-  margin: 32px 0 0;
+  margin: 16px 0 24px;
   padding: 0;
   list-style: none;
 }
@@ -35,12 +35,124 @@ ul {
 li {
   display: flex;
   justify-content: space-between;
-  padding: 14px 0;
+  gap: 16px;
+  padding: 12px 0;
   border-bottom: 1px solid #17474d;
+}
+
+li span:first-child,
+.note {
   color: #a9c8c6;
 }
 
-li.done {
+.note {
+  margin: 0 0 16px;
+}
+
+.error {
+  color: #ffb3a6;
+}
+
+.who {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.who span {
   color: #f6c945;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  border: 2px solid #2f7078;
+  border-radius: 8px;
+  background: #0c3339;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #c93a24;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.plain {
+  margin-top: 12px;
+  background: #17474d;
+}
+
+.google {
+  min-height: 44px;
+  margin-top: 24px;
+  color-scheme: light;
+}
+
+button:disabled {
+  background: #17474d;
+  color: #a9c8c6;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #f6c945;
+  outline-offset: 2px;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 2px 12px;
+  border-radius: 6px;
+  background: #17474d;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.bar span {
+  position: relative;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+.hp .fill {
+  background: #c93a24;
+}
+
+.stamina .fill {
+  background: #1d7a88;
+}
+
+.exp .fill {
+  background: #8f6210;
+}
+
+.quest {
+  margin: 16px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #f6c945;
+  color: #12292c;
   font-weight: 700;
 }
