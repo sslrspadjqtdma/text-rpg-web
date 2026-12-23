@@ -257,6 +257,18 @@ input {
   color: #fff;
 }
 
+.log .report {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #d8ecec;
+  color: #0c3339;
+}
+
+.report-button {
+  width: 100%;
+  margin-bottom: 7px;
+}
+
 .game footer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

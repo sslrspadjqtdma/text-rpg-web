@@ -12,6 +12,7 @@ export default function Game({ initial, request, onLogout }) {
   const [log, setLog] = useState([{ id: 0, text: `${initial.nextState.location}에 있습니다.`, type: 'note' }]);
   const [fight, setFight] = useState(null); // 연출 중 HP
   const [showStats, setShowStats] = useState(false);
+  const [report, setReport] = useState(null); // 마지막 전투의 AI 리포트: { id, loading }
 
   const alive = useRef(true);
   const busy = useRef(false); // 화면이 다시 그려지기 전의 연타도 막음
@@ -30,7 +31,7 @@ export default function Game({ initial, request, onLogout }) {
 
   useEffect(() => {
     logRef.current.scrollTop = logRef.current.scrollHeight;
-  }, [log, phase]);
+  }, [log, phase, report]);
 
   function addLog(text, type = '') {
     const id = nextId.current++;
@@ -86,9 +87,26 @@ export default function Game({ initial, request, onLogout }) {
     }
   }
 
+  // 무료 한도를 아끼려고 버튼을 눌렀을 때만 만듭니다.
+  async function loadReport() {
+    const { id } = report;
+    setReport({ id, loading: true });
+    try {
+      const result = await request('ai_report', { type: 'battle', id });
+      if (!alive.current) return;
+      addLog(`${result.source === 'gemini' ? 'AI 전투 리포트' : '전투 요약 (AI 연결 실패)'}: ${result.text}`, 'report');
+      setReport((now) => (now?.id === id ? null : now));
+    } catch (e) {
+      if (!alive.current) return;
+      addLog(e.message, 'error');
+      setReport((now) => (now?.id === id ? { id, loading: false } : now));
+    }
+  }
+
   async function play(result) {
     setPhase('playing');
     const { enemy, player, summary } = result;
+    setReport(null);
     if (enemy) {
       setFight({ enemy, playerHp: player.startHp, playerMax: player.maxHp, enemyHp: enemy.startHp });
       await wait(400);
@@ -125,6 +143,7 @@ export default function Game({ initial, request, onLogout }) {
     await wait(500);
     if (!alive.current) return;
     setFight(null);
+    if (enemy && result.logId) setReport({ id: result.logId, loading: false });
     setView(result);
     setPhase('idle');
   }
@@ -168,6 +187,11 @@ export default function Game({ initial, request, onLogout }) {
 
       <div className="log" ref={logRef} role="log" aria-label="진행 기록" tabIndex={0}>
         {log.map((line) => <p key={line.id} className={line.type}>{line.text}</p>)}
+        {report && phase !== 'playing' && (
+          <button type="button" className="report-button" disabled={report.loading} onClick={loadReport}>
+            {report.loading ? 'AI가 전투를 돌아보는 중…' : 'AI 전투 리포트 보기'}
+          </button>
+        )}
         {phase === 'waiting' && <p className="note">진행 중…</p>}
       </div>
 
