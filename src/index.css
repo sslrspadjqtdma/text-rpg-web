@@ -1,0 +1,46 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0c3339;
+  color: #eef6f3;
+  font: 16px/1.6 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+}
+
+main {
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  background: #072328;
+  /* 노치와 홈 표시줄을 피합니다. */
+  padding: calc(48px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+ul {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #17474d;
+  color: #a9c8c6;
+}
+
+li.done {
+  color: #f6c945;
+  font-weight: 700;
+}
