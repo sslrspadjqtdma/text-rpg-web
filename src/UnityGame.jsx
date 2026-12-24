@@ -46,17 +46,13 @@ export default function UnityGame({ initial, request, onLogout }) {
   // Unity가 응답을 처리해 잠금을 푼 뒤에 Send()의 SetPhase(Waiting)이 실행돼 다시 잠깁니다.
   send.current = (result) => {
     const json = JSON.stringify(toUnityShape(result));
-    logResponse(result, ready ? '보냄' : 'Unity 준비 전, 대기');
     if (ready) setTimeout(() => sendMessage(BRIDGE, 'OnServerResponse', json), 0);
     else pending.current.push(json);
   };
 
   useEffect(() => {
     if (!ready) return;
-    pending.current.splice(0).forEach((json) => {
-      console.log('[RPG] 대기 중이던 응답 보냄');
-      sendMessage(BRIDGE, 'OnServerResponse', json);
-    });
+    pending.current.splice(0).forEach((json) => sendMessage(BRIDGE, 'OnServerResponse', json));
   }, [ready, sendMessage]);
 
   const reply = useCallback((result) => {
@@ -68,7 +64,6 @@ export default function UnityGame({ initial, request, onLogout }) {
     let data;
     try {
       ({ action, ...data } = JSON.parse(json));
-      console.log('[RPG] 요청', action);
     } catch {
       reply({ ok: false, error: { code: 'BAD_REQUEST', message: '요청 형식이 올바르지 않습니다.' } });
       return;
@@ -158,12 +153,6 @@ function fill(value, shape) {
 
 function toUnityShape(result) {
   return fill(result, SHAPE);
-}
-
-// 디버그용: 토큰·이메일 등은 찍지 않고 action, ok, 버튼 상태만 남깁니다.
-function logResponse(result, how) {
-  const actions = (result?.nextActions ?? []).map((a) => `${a.id}:${a.enabled}`).join(', ');
-  console.log('[RPG] 응답', result?.action, result?.ok, `[${actions}]`, how);
 }
 
 // 60초 안에 끝나지 않으면 실패로 처리합니다. 늦게 온 결과는 버립니다.
