@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { callApi } from './api.js';
-import Game from './Game.jsx';
+import UnityGame from './UnityGame.jsx';
 import { forgetLogin, getToken, saveToken, showLoginButton } from './google.js';
 import { needsIosGuide, useInstall, useOnline } from './pwa.js';
 
@@ -36,7 +36,7 @@ export default function App() {
   const load = useCallback(async () => {
     setError('');
     try {
-      setPlayer(await request('login'));
+      setPlayer(await request('login', { start: true }));
     } catch (e) {
       setError(e.message);
     }
@@ -47,7 +47,7 @@ export default function App() {
   }, [token, online, player, load]);
 
   if (token && !error && player?.nextState.nickname) {
-    return <Game initial={player} request={request} onLogout={() => logout()} />;
+    return <UnityGame initial={player} request={request} onLogout={() => logout()} />;
   }
 
   let content;
