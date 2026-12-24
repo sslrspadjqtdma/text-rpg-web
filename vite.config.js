@@ -28,7 +28,8 @@ export default defineConfig({
       workbox: {
         // 화면 파일만 저장합니다. 게임 데이터는 항상 서버에서 받아옵니다.
         globPatterns: ['**/*.{js,css,html,svg,png}'],
-        globIgnores: ['**/Build/**'], // Unity 빌드는 크기 때문에 제외
+        globIgnores: ['**/Build/**', 'push-sw.js'], // Unity 빌드는 크기 때문에 제외, 알림 처리는 아래에서 불러옴
+        importScripts: ['/push-sw.js'],
       },
     }),
   ],

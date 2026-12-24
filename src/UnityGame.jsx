@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Unity, useUnityContext } from 'react-unity-webgl';
 import Game from './Game.jsx';
+import NotifyButton from './NotifyButton.jsx';
 // Unity 6000.7 터치 오류(SuspendError) 우회: Unity를 불러오기 전에 JSPI를 끕니다.
 if (typeof WebAssembly !== 'undefined') {
   Reflect.deleteProperty(WebAssembly, 'promising');
@@ -110,8 +111,14 @@ export default function UnityGame({ initial, request, onLogout }) {
   return (
     <section style={styles.page}>
       <div style={styles.bar}>
-        <span role="status">{isLoaded ? '' : `불러오는 중… ${Math.round(loadingProgression * 100)}%`}</span>
-        <button type="button" style={styles.logout} onClick={onLogout}>로그아웃</button>
+        <span role="status" style={styles.status}>{isLoaded ? '' : `불러오는 중… ${Math.round(loadingProgression * 100)}%`}</span>
+        <div className="rpg-bar-buttons" style={styles.buttons}>
+          {/* 알림 요청은 Unity 요청 잠금과 따로: props로 받은 request를 그대로 넘김 */}
+          <NotifyButton request={request} />
+          <button type="button" style={styles.logout} onClick={onLogout}>로그아웃</button>
+        </div>
+        {/* NotifyButton은 고치지 않고 로그아웃 버튼과 같은 모양으로 맞춤 */}
+        <style>{'.rpg-bar-buttons > button { min-height: 32px; padding: 4px 12px; font-size: 14px; white-space: nowrap; }'}</style>
       </div>
       <Unity unityProvider={unityProvider} devicePixelRatio={window.devicePixelRatio} style={{ ...styles.canvas, visibility: isLoaded ? 'visible' : 'hidden' }} />
     </section>
@@ -187,6 +194,8 @@ const styles = {
     width: `min(480px, 100vw, calc((100svh - ${BAR}px) * 1080 / 1920))`, height: BAR, flex: 'none',
     display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 8px', boxSizing: 'border-box',
   },
+  status: { flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: 13 },
+  buttons: { flex: 'none', display: 'flex', gap: 6 },
   logout: { minHeight: 32, padding: '4px 12px', fontSize: 14 },
   canvas: {
     width: `min(480px, 100vw, calc((100svh - ${BAR}px) * 1080 / 1920))`,
