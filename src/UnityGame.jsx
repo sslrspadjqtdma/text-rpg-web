@@ -139,6 +139,13 @@ const SHAPE = {
   completedQuests: [{ id: '', title: '', rewardGold: 0 }],
   logId: '', text: '',
   shop: [{ id: '', name: '', kind: '', effect: '', price: 0, equipped: false, enabled: false, reason: '' }],
+  arena: {
+    left: 0, limit: 0, cost: 0, rating: 0, myRank: 0,
+    opponents: [{ name: '', level: 0, rating: 0, isBot: false, enabled: false, reason: '' }],
+    ranking: [{ rank: 0, name: '', level: 0, rating: 0, isMe: false }],
+    history: [{ role: '', opponent: '', result: '', ratingDelta: 0 }],
+    season: { start: '', end: '', daysLeft: 0, label: '', lastWinner: '' },
+  },
 };
 
 function fill(value, shape) {
