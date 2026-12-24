@@ -138,6 +138,7 @@ const SHAPE = {
   levelUp: { level: 0, maxHp: 0, atk: 0, statPoints: 0 },
   completedQuests: [{ id: '', title: '', rewardGold: 0 }],
   logId: '', text: '',
+  shop: [{ id: '', name: '', kind: '', effect: '', price: 0, equipped: false, enabled: false, reason: '' }],
 };
 
 function fill(value, shape) {
