@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Unity, useUnityContext } from 'react-unity-webgl';
 import Game from './Game.jsx';
+// Unity 6000.7 터치 오류(SuspendError) 우회: Unity를 불러오기 전에 JSPI를 끕니다.
+if (typeof WebAssembly !== 'undefined') {
+  Reflect.deleteProperty(WebAssembly, 'promising');
+  Reflect.deleteProperty(WebAssembly, 'Suspending');
+}
+
 
 // Unity 쪽 이름 (WebBridge.cs, Bridge.jslib)
 const BRIDGE = 'WebBridge';
